@@ -1,0 +1,888 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="diplomWeathy.MainPage"
+             Shell.NavBarIsVisible="False"
+             
+             BackgroundColor="{DynamicResource BackColor}"
+             >
+    <ContentPage.Resources>
+        <Color x:Key="ForeColor">White</Color>
+        <Color x:Key="BackColor">#2A4874</Color>
+
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Spacing="10"
+            Padding="15, 10">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="48"/>
+                </Grid.ColumnDefinitions>
+
+                <HorizontalStackLayout>
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/512/6615/6615039.png"
+                        HeightRequest="24"
+                        Margin="0, 0, 5, 0"
+                        />
+                    <Label
+                        
+                        VerticalTextAlignment="Center"
+                        Grid.Column="0"
+                        FontSize="24"
+                        TextColor="{DynamicResource ForeColor}"
+                        Text="Алматинский район"
+                        />
+                </HorizontalStackLayout>
+
+                <Button
+                    Padding="0, -20, 0, 0"
+                    Text="..."
+                    FontSize="32"
+                    BackgroundColor="Transparent"
+                    Grid.Column="1"
+                    />
+            </Grid>
+
+
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                    HeightRequest="200"
+                    Margin="0, 50"
+                >
+
+                <Label
+                    HorizontalTextAlignment="Center"
+                    Text="Астана"
+                    FontSize="28"
+                    />
+
+                <Label
+                    Margin="0, 0, -35, 0"
+                    VerticalTextAlignment="End"
+                    FontSize="100"
+                    Text="0°"
+                    />
+                <Label
+                    HorizontalTextAlignment="Center"
+                    Text="Ясно"
+                    FontSize="36"
+                    />
+            </VerticalStackLayout>
+
+            <ScrollView
+                Padding="0, 15"
+                Orientation="Horizontal"
+                HorizontalScrollBarVisibility="Never"
+                >
+                <HorizontalStackLayout>
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="01:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="02:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="03:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="04:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="05:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="06:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="07:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="01:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="01:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="01:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout
+                    Margin="10, 0"
+                    Spacing="10"
+                    >
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="01:00"
+                        />
+                    <Image
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HorizontalOptions="Center"
+                        HeightRequest="30"
+                        />
+                    <Label
+                        HorizontalTextAlignment="Center"
+                        Text="2°C"
+                        />
+
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+            </ScrollView>
+
+
+            <Border
+                StrokeShape="RoundRectangle 10"
+                Padding="0, 15"
+                Opacity="0.8"
+                Stroke="Transparent"
+                BackgroundColor="RoyalBlue">
+                <VerticalStackLayout
+                    Spacing="10"
+                    >
+                    <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                    <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                    <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                    <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                    <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                        Grid.Column="0"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="03/05"
+                        />
+                        <Label
+                        Grid.Column="1"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        Text="сегодня"
+                        />
+                        <Image
+                        HorizontalOptions="Center"
+                        Grid.Column="2"
+                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
+                        HeightRequest="24"
+                        />
+                        <Label
+                        Grid.Column="3"
+                        Text="13"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        />
+                        <Label
+                        Grid.Column="4"
+                        Text="-3"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
