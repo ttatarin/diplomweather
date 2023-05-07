@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="diplomWeathy.pageSelectCity"
+             BackgroundColor="{DynamicResource BackColor}"
+             Shell.BackgroundColor="{DynamicResource BackColor}"
+             Shell.ForegroundColor="{DynamicResource ForeColor}"
+             Title="Выбор города">
+
+    <ScrollView
+        >
+        <VerticalStackLayout
+            x:Name="pnlCities"
+            Margin="0, 0, 0, 15"
+            Spacing="10"
+            >
+            <Border
+                StrokeShape="RoundRectangle 5"
+                Margin="10"
+                StrokeThickness="0"
+                >
+                <Border.Shadow>
+                    <Shadow
+                        Brush="black"
+                        Radius="15"
+                        Offset="-5, 5"
+                        />
+                </Border.Shadow>
+                <Button
+                    BackgroundColor="{DynamicResource AppColor}"
+                    Text="Астана"
+                    FontSize="Subtitle"
+                    Padding="0, 15"
+                    />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

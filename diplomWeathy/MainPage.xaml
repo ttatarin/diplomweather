@@ -3,37 +3,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="diplomWeathy.MainPage"
              Shell.NavBarIsVisible="False"
-             
              BackgroundColor="{DynamicResource BackColor}"
              >
-    <ContentPage.Resources>
-        <Color x:Key="ForeColor">White</Color>
-        <Color x:Key="BackColor">#2A4874</Color>
-
-        <Style TargetType="Label">
-            <Setter Property="TextColor" Value="White"/>
-        </Style>
-    </ContentPage.Resources>
-
-    <ScrollView>
+    
+    <ScrollView
+        VerticalScrollBarVisibility="Never"
+        >
         <VerticalStackLayout
             Spacing="10"
-            Padding="15, 10">
+            Padding="15, 15, 15, 30">
 
-            <Grid>
+            <Grid
+                ColumnSpacing="5"
+                >
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="48"/>
+                    <ColumnDefinition Width="32"/>
+                    <ColumnDefinition Width="32"/>
+                    <ColumnDefinition Width="32"/>
                 </Grid.ColumnDefinitions>
 
                 <HorizontalStackLayout>
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/512/6615/6615039.png"
-                        HeightRequest="24"
-                        Margin="0, 0, 5, 0"
-                        />
                     <Label
-                        
+                        x:Name="lblRegion"
                         VerticalTextAlignment="Center"
                         Grid.Column="0"
                         FontSize="24"
@@ -42,268 +34,346 @@
                         />
                 </HorizontalStackLayout>
 
-                <Button
-                    Padding="0, -20, 0, 0"
-                    Text="..."
-                    FontSize="32"
-                    BackgroundColor="Transparent"
+                <ImageButton
                     Grid.Column="1"
+                    x:Name="btnSelectCity"
+                    Clicked="btnSelectCity_Clicked"
+                    Source="https://cdn-icons-png.flaticon.com/512/1527/1527807.png"
+                    HeightRequest="24"
+                    BackgroundColor="Transparent"
+                    />
+                
+                <Button
+                    BackgroundColor="Transparent"
+                    Grid.Column="2"
+                    Text="RU"
+                    x:Name="btnLanguageChange"
+                    Clicked="btnLanguageChange_Clicked"
+                    FontSize="Title"
+                    Padding="0"
+                    />
+                
+                <ImageButton
+                    Grid.Column="3"
+                    Clicked="ImageButton_Clicked"
+                    Source="https://icon-library.com/images/refresh-icon-white/refresh-icon-white-1.jpg"
+                    HeightRequest="24"
+                    BackgroundColor="Transparent"
                     />
             </Grid>
+            <Label
+                FontSize="Micro"
+                Text="Last update: 19:29"
+                TextColor="LightGray"
+                x:Name="lblLastUpdate"
+                HorizontalTextAlignment="End"
+                />
 
 
             <VerticalStackLayout
                 HorizontalOptions="Center"
                 VerticalOptions="Center"
-                    HeightRequest="200"
-                    Margin="0, 50"
+                Spacing="10"
+                Margin="0, 30, 0, 0"
                 >
 
                 <Label
                     HorizontalTextAlignment="Center"
-                    Text="Астана"
+                    Text="City"
+                    x:Name="lblCity"
                     FontSize="28"
+                    />
+                
+                <Label
+                    HorizontalTextAlignment="Center"
+                    Text="16:58"
+                    x:Name="lblLocalTime"
+                    FontSize="18"
                     />
 
                 <Label
-                    Margin="0, 0, -35, 0"
-                    VerticalTextAlignment="End"
+                    Padding="0, 0, -35, -20"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
                     FontSize="100"
+                    x:Name="lblTemperature"
                     Text="0°"
                     />
+
+                <Label
+                            VerticalOptions="Center"
+                            x:Name="lblFeelsLike_C"
+                            HorizontalTextAlignment="Center"
+                            Text="Ощущается как 25°"
+                            />
+                <Image
+                    x:Name="lblWeatherImage"
+                    Aspect="AspectFit"
+                    Source="https://cdn.weatherapi.com/weather/128x128/day/113.png"
+                    HeightRequest="64"
+                    />
+
                 <Label
                     HorizontalTextAlignment="Center"
                     Text="Ясно"
-                    FontSize="36"
+                    x:Name="lblCondition"
+                    FontSize="24"
                     />
-            </VerticalStackLayout>
 
+                <Border
+                    BackgroundColor="#345D89"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="10, 10, 0, 10"
+                    Margin="0, 20, 0, 0"
+                    >
+                    <ScrollView
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    >
+                    <HorizontalStackLayout
+                    Spacing="10"
+                    >
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Image
+                                Source="https://cdn-icons-png.flaticon.com/512/191/191055.png"
+                                HeightRequest="32"
+                                />
+                            <HorizontalStackLayout
+                                Spacing="10"
+                                    Margin="0, 5, 0, 0"
+                                >
+                                <Label
+                                    x:Name="lblWindSpeed"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+
+                                <Label
+                                    x:Name="lblWindDegree"
+                                HorizontalTextAlignment="Center"
+                                Text="60°"
+                                />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="CO"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_CO"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="NO2"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_NO2"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="O3"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_O3"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="SO2"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_SO2"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="PM2_5"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_PM2_5"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="PM10"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_PM10"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="EPA"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_EPA"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        HorizontalOptions="Center"
+                        Padding="15, 10"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        >
+                        <VerticalStackLayout>
+                            <Label
+                                Text="Defra"
+                                HorizontalOptions="Center"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                />
+                            <Label
+                                    Margin="0, 10, 0, 0"
+                                x:Name="lblAir_Defra"
+                                HorizontalTextAlignment="Center"
+                                Text="9.4 км/ч"
+                                />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </HorizontalStackLayout>
+    </ScrollView>
+                </Border>
+    </VerticalStackLayout>
+            
             <ScrollView
                 Padding="0, 15"
                 Orientation="Horizontal"
                 HorizontalScrollBarVisibility="Never"
                 >
-                <HorizontalStackLayout>
-                <VerticalStackLayout
+                <HorizontalStackLayout
+                    x:Name="pnlHours"
+                    >
+                    <VerticalStackLayout
                     Margin="10, 0"
                     Spacing="10"
                     >
-                    <Label
+                        <Label
                         HorizontalTextAlignment="Center"
                         Text="01:00"
                         />
-                    <Image
+                        <Image
                         Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
                         HorizontalOptions="Center"
                         HeightRequest="30"
                         />
-                    <Label
+                        <Label
                         HorizontalTextAlignment="Center"
                         Text="2°C"
                         />
 
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="02:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="03:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="04:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="05:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="06:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="07:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="01:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="01:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="01:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-
-                <VerticalStackLayout
-                    Margin="10, 0"
-                    Spacing="10"
-                    >
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="01:00"
-                        />
-                    <Image
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HorizontalOptions="Center"
-                        HeightRequest="30"
-                        />
-                    <Label
-                        HorizontalTextAlignment="Center"
-                        Text="2°C"
-                        />
-
-                </VerticalStackLayout>
-            </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
             </ScrollView>
 
 
@@ -312,50 +382,10 @@
                 Padding="0, 15"
                 Opacity="0.8"
                 Stroke="Transparent"
-                BackgroundColor="RoyalBlue">
+                BackgroundColor="#345D89">
                 <VerticalStackLayout
                     Spacing="10"
                     >
-                    <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                    <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                    <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                    <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                    <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                </Grid>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -368,521 +398,84 @@
 
                         <Label
                         Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            FontSize="18"
+                            FontAttributes="Bold"
                         HorizontalTextAlignment="Center"
                         VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
+                            x:Name="lblDay"
+                        Text="День"
                         />
                         <Label
                         Grid.Column="3"
-                        Text="13"
+                        Text="Макс."
+                            FontSize="18"
+                            x:Name="lblTemperatureMax"
+                            FontAttributes="Bold"
                         HorizontalTextAlignment="End"
                         VerticalTextAlignment="Center"
                         />
                         <Label
                         Grid.Column="4"
-                        Text="-3"
+                            FontSize="18"
+                            x:Name="lblTemperatureMin"
+                        Text="Мин."
+                            FontAttributes="Bold"
                         HorizontalTextAlignment="Center"
                         VerticalTextAlignment="Center"
                         />
                     </Grid>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                    <VerticalStackLayout
+                        x:Name="pnlDays"
+                    Spacing="10"
+                    >
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                        <Label
+                            <Label
                         Grid.Column="0"
                         HorizontalTextAlignment="Center"
                         VerticalTextAlignment="Center"
                         Text="03/05"
                         />
-                        <Label
+                            <Label
                         Grid.Column="1"
                         HorizontalTextAlignment="Center"
                         VerticalTextAlignment="Center"
-                        Text="сегодня"
+                        Text="пятница"
                         />
-                        <Image
+                            <Image
                         HorizontalOptions="Center"
                         Grid.Column="2"
                         Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
                         HeightRequest="24"
                         />
-                        <Label
+                            <Label
                         Grid.Column="3"
-                        Text="13"
+                        Text="13°C"
                         HorizontalTextAlignment="End"
                         VerticalTextAlignment="Center"
                         />
-                        <Label
+                            <Label
                         Grid.Column="4"
-                        Text="-3"
+                        Text="-3°C"
                         HorizontalTextAlignment="Center"
                         VerticalTextAlignment="Center"
                         />
-                    </Grid>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label
-                        Grid.Column="0"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="03/05"
-                        />
-                        <Label
-                        Grid.Column="1"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        Text="сегодня"
-                        />
-                        <Image
-                        HorizontalOptions="Center"
-                        Grid.Column="2"
-                        Source="https://cdn-icons-png.flaticon.com/128/869/869869.png"
-                        HeightRequest="24"
-                        />
-                        <Label
-                        Grid.Column="3"
-                        Text="13"
-                        HorizontalTextAlignment="End"
-                        VerticalTextAlignment="Center"
-                        />
-                        <Label
-                        Grid.Column="4"
-                        Text="-3"
-                        HorizontalTextAlignment="Center"
-                        VerticalTextAlignment="Center"
-                        />
-                    </Grid>
+                        </Grid>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
+
+            
+
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>
