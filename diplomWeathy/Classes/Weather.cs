@@ -64,7 +64,16 @@ namespace diplomWeathy.Classes
             List<DayData> res = new List<DayData>();
             DayData day;
 
-            for (int a = 0; a < 10; a++)
+            var forecastDays = WeatherData.JsonData["forecast"]["forecastday"] as JArray;
+            if (forecastDays == null || forecastDays.Count == 0)
+            {
+                Console.WriteLine("Ошибка: forecastday отсутствует или пуст.");
+                return res;
+            }
+
+            int daysCount = Math.Min(10, forecastDays.Count);
+
+            for (int a = 0; a < daysCount; a++)
             {
                 day = new DayData();
                 day.Temperature_Max = Math.Round(double.Parse(WeatherData.JsonData["forecast"]["forecastday"][a]["day"]["maxtemp_c"].ToString()), 0);
